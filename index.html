@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《停滞的帝国》核心价值深度解析报告（可视化）</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a33;
+      --panel-2: #172142;
+      --text: #e8edff;
+      --muted: #a9b3d9;
+      --accent: #7aa2ff;
+      --accent-2: #56d3c2;
+      --warning: #ffce6a;
+      --line: #2b3b73;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: radial-gradient(1200px 700px at 20% -20%, #1d2c59 0%, var(--bg) 55%) no-repeat,
+                  radial-gradient(900px 500px at 90% 0%, #16395f 0%, transparent 60%) no-repeat,
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1180px, 92vw);
+      margin: 28px auto 40px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+      line-height: 1.25;
+    }
+
+    .hero .sub {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .meta-grid,
+    .impact-grid,
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi .label { color: var(--muted); font-size: .85rem; }
+    .kpi .value { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+
+    h2 {
+      margin: 2px 0 10px;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2 .tag {
+      display: inline-block;
+      font-size: .75rem;
+      color: #10204a;
+      background: linear-gradient(120deg, var(--accent), #9bc0ff);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .map {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .node {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .node h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--accent-2); }
+    .node ul { margin: 0; padding-left: 18px; }
+
+    .timeline {
+      position: relative;
+      padding-left: 18px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(var(--accent), transparent);
+    }
+    .event {
+      position: relative;
+      margin: 0 0 12px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .event::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 15px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122,162,255,.25);
+    }
+
+    .knowledge {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .k-card {
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .k-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      color: #c7d7ff;
+    }
+
+    .k-card .pill {
+      font-size: .72rem;
+      color: #2e2200;
+      background: var(--warning);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .k-card details {
+      margin-top: 8px;
+      background: rgba(0,0,0,.16);
+      border-radius: 8px;
+      padding: 8px;
+    }
+    .k-card summary { cursor: pointer; color: var(--accent); }
+    .k-card ol, .k-card ul { margin: 6px 0 0; padding-left: 18px; }
+
+    .quote {
+      border-left: 4px solid var(--accent-2);
+      background: rgba(86,211,194,.08);
+      padding: 10px 12px;
+      border-radius: 10px;
+      color: #d8fff9;
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: .88rem;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .map { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card hero">
+      <h1>《停滞的帝国——两个世界的撞击》核心价值深度解析报告</h1>
+      <p class="sub">基于1793年马戛尔尼使团访华事件的文明碰撞可视化图谱：礼仪、技术、制度、认知四重冲突。</p>
+      <div class="meta-grid">
+        <article class="kpi"><div class="label">作者</div><div class="value">阿兰·佩雷菲特（1925-1999）</div></article>
+        <article class="kpi"><div class="label">研究周期</div><div class="value">1980-1988（8年）</div></article>
+        <article class="kpi"><div class="label">史料规模</div><div class="value">12万页原始档案</div></article>
+        <article class="kpi"><div class="label">出版影响</div><div class="value">半年销量 20万册（1989）</div></article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>二、内容地图：1793文明碰撞矛盾网络 <span class="tag">Conflict Map</span></h2>
+      <div class="map">
+        <article class="node">
+          <h3>英国使团使命</h3>
+          <ul>
+            <li>表面：为乾隆皇帝祝寿</li>
+            <li>实际：开放口岸、常驻使节、租界地</li>
+            <li>展示：蒸汽机、棉纺机、天体运行仪</li>
+          </ul>
+        </article>
+        <article class="node">
+          <h3>清朝接待逻辑</h3>
+          <ul>
+            <li>礼仪核心：三跪九叩的臣服象征</li>
+            <li>外交定位：纳入藩属朝贡体系</li>
+            <li>认知前提："天朝上国，无所不有"</li>
+          </ul>
+        </article>
+        <article class="node">
+          <h3>冲突焦点</h3>
+          <ul>
+            <li>自由贸易 vs 朝贡贸易</li>
+            <li>创新驱动 vs 奇技淫巧</li>
+            <li>主权平等 vs 宗藩秩序</li>
+            <li>理性主义 vs 中华中心主义</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>三、关键历史节点时间线 <span class="tag">Timeline</span></h2>
+      <div class="timeline">
+        <article class="event"><strong>1759 · 洪仁辉事件</strong><br>东印度公司申诉贸易限制失败，清廷强化《防范外夷规条》。</article>
+        <article class="event"><strong>1793.09.14 · 热河觐见</strong><br>马戛尔尼仅行单膝礼，礼仪争议表面缓和但政治裂痕加深。</article>
+        <article class="event"><strong>1793 · 技术展示落差</strong><br>天体运行仪等礼品被降格为“玩器”，技术认知错位显现。</article>
+        <article class="event"><strong>1816 · 阿美士德使团</strong><br>拒行叩礼被驱逐，中英关系进一步恶化。</article>
+        <article class="event"><strong>1989 · 本书出版</strong><br>系统重构中西首次现代性碰撞的结构性根源。</article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>四、六大核心知识点矩阵 <span class="tag">Deep Dive</span></h2>
+      <div class="knowledge">
+        <article class="k-card">
+          <h3>1) 三跪九叩礼的政治象征 <span class="pill">礼仪冲突</span></h3>
+          <p>礼仪并非“形式问题”，而是主权秩序的可视化表达。</p>
+          <details>
+            <summary>执行SOP</summary>
+            <ol><li>识别不可妥协礼仪清单</li><li>设计替代礼仪方案</li><li>通过第三方预演</li><li>预备象征性让步选项</li></ol>
+          </details>
+        </article>
+
+        <article class="k-card">
+          <h3>2) 天体运行仪的隐喻意义 <span class="pill">技术认知</span></h3>
+          <p>同一技术在不同文明框架中可被解释为“生产力”或“奇观”。</p>
+          <details>
+            <summary>执行SOP</summary>
+            <ol><li>配套文化解释框架</li><li>优先展示高应用价值技术</li><li>引入翻译型技术中介</li><li>规划渐进扩散路径</li></ol>
+          </details>
+        </article>
+
+        <article class="k-card">
+          <h3>3) 朝贡贸易的制度刚性 <span class="pill">贸易观冲突</span></h3>
+          <p>文化优越感叠加行政垄断，使制度难以局部改革。</p>
+          <details>
+            <summary>执行SOP</summary>
+            <ol><li>识别制度利益相关者</li><li>设计过渡制度安排</li><li>实施利益再分配</li><li>建立示范性试验区</li></ol>
+          </details>
+        </article>
+
+        <article class="k-card">
+          <h3>4) 礼仪之争背后的权力逻辑 <span class="pill">政治象征</span></h3>
+          <p>礼仪冲突本质是政治合法性争夺，而非单纯礼节误会。</p>
+          <details>
+            <summary>跨行业迁移</summary>
+            <ul><li>国际商务中的文化符号管理</li><li>并购整合中的会议与权位设计</li></ul>
+          </details>
+        </article>
+
+        <article class="k-card">
+          <h3>5) 技术传播的文化适配 <span class="pill">认知框架</span></h3>
+          <p>技术移植若脱离本土价值系统，往往沦为象征消费。</p>
+          <details>
+            <summary>跨行业迁移</summary>
+            <ul><li>发展中国家技术转移与本土化</li><li>AI产品在多文化场景下的伦理适配</li></ul>
+          </details>
+        </article>
+
+        <article class="k-card">
+          <h3>6) 文明冲突的本质 <span class="pill">认知分歧</span></h3>
+          <p>不是“谁更文明”，而是不同发展阶段对世界运行逻辑的理解差异。</p>
+          <details>
+            <summary>执行SOP</summary>
+            <ol><li>建立文明阶段认知框架</li><li>设计跨文化沟通机制</li><li>借助第三方降低摩擦</li><li>打造互鉴示范案例</li></ol>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>五、历史影响与当代启示 <span class="tag">Insights</span></h2>
+      <div class="impact-grid">
+        <article class="node">
+          <h3>路径依赖</h3>
+          <p>清朝制度固化导致技术迟滞；英国制度创新将技术优势转化为文明优势。</p>
+        </article>
+        <article class="node">
+          <h3>沟通法则</h3>
+          <p>文明对话的关键是“认知谦逊”：既避免优越论，也避免传统偏见。</p>
+        </article>
+        <article class="node">
+          <h3>技术适配</h3>
+          <p>先进技术必须嵌入本土认知与制度结构，才能形成持续生产力。</p>
+        </article>
+      </div>
+      <p class="quote">“历史不会重复，但会押韵。”——在AI时代，避免“新马戛尔尼困境”的关键，是建立基于实力与差异的客观认知框架。</p>
+    </section>
+
+    <section class="card">
+      <h2>六、延伸阅读建议 <span class="tag">Reading List</span></h2>
+      <ul>
+        <li>《大分流：欧洲、中国及现代世界经济的发展》</li>
+        <li>《中国近代思想史论》</li>
+        <li>《白银资本》</li>
+        <li>《历史的终结与最后的人》</li>
+      </ul>
+    </section>
+
+    <footer>可视化生成：将文本报告结构化为“元信息—矛盾网络—知识矩阵—启示总结”的单页信息图。</footer>
+  </main>
+</body>
+</html>
